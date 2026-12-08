@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pick a Look | Looking Glass Salon</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{--bg:#fbf8f1;--ink:#2f2a22;--muted:#5c564a;--line:#d9cfb9;--accent:#4f6b4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 'Jost',system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:48px 16px 64px}
+h1{font:500 clamp(34px,6vw,48px)/1.1 'Cormorant Garamond',Georgia,serif;margin:0 0 10px;color:var(--accent)}
+p.lead{margin:0 0 32px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+a.card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);background:#fff;transition:border-color .2s}
+a.card:hover,a.card:focus-visible{border-color:var(--accent)}
+.card img{display:block;width:100%;height:180px;object-fit:cover}
+.card div{padding:14px 16px 16px}
+.card b{display:block;font:500 24px/1.2 'Cormorant Garamond',Georgia,serif}
+.card span{font-size:15px;color:var(--muted)}
+.card .swatch{display:flex;gap:6px;margin-top:10px;padding:0}
+.swatch i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+footer{margin-top:40px;font-size:15px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<h1>Pick a look</h1>
+<p class="lead">Four sample home pages for Looking Glass Salon. Tap one to see it, then text back the letter you like best (A, B, C or D). Mixing is fine too.</p>
+<div class="grid">
+<a class="card" href="a.html"><img src="../assets/studio/studio-6.jpg" alt=""><div><b>A · Forest &amp; Arch</b><span>Deep green banner, arched photos, classic serif.</span><div class="swatch" aria-hidden="true"><i style="background:#3f5d4c"></i><i style="background:#f1ede4"></i><i style="background:#a98a52"></i></div></div></a>
+<a class="card" href="b.html"><img src="../assets/studio/studio-1.jpg" alt=""><div><b>B · Calm Gallery</b><span>Soft greige, lots of space, tall salon photos.</span><div class="swatch" aria-hidden="true"><i style="background:#f4f3f2"></i><i style="background:#c9c2b7"></i><i style="background:#5c5448"></i></div></div></a>
+<a class="card" href="c.html"><img src="../assets/brandie.jpg" alt="" style="object-position:center 25%"><div><b>C · Brass &amp; Sage</b><span>Sage green with brass lines and gold buttons.</span><div class="swatch" aria-hidden="true"><i style="background:#3c574f"></i><i style="background:#c9a55c"></i><i style="background:#f3ede0"></i></div></div></a>
+<a class="card" href="d.html"><img src="../assets/hero/hero-copper.jpg" alt=""><div><b>D · Warm Editorial</b><span>Big photo, a script word, caramel buttons.</span><div class="swatch" aria-hidden="true"><i style="background:#f9f6f4"></i><i style="background:#8a5d43"></i><i style="background:#33291f"></i></div></div></a>
+</div>
+<footer>These are samples only. Buttons don't go anywhere yet.</footer>
+</main>
+</body>
+</html>
