@@ -12,6 +12,28 @@
       return sessionStorage.getItem("lgPreview") === "1";
     } catch (e) { return !!/[?&]preview(?!=off)/.test(location.search); }
   }
+  // Look switcher: OG (current), A (Forest & Arch), B (Calm Gallery). Two copies: one in the bar, one in the phone menu.
+  var LOOKS = [["og","OG","Original look"],["a","A","Look A, Forest and Arch"],["b","B","Look B, Calm Gallery"]];
+  function curLook(){ return document.documentElement.getAttribute("data-look") || "og"; }
+  function lookSwitch(where){
+    return '<div class="look-sw look-sw-' + where + '" role="group" aria-label="Site look">' +
+      (where === "m" ? '<span class="look-sw-lab">Look</span>' : '') +
+      LOOKS.map(function(l){ return '<button type="button" data-look="' + l[0] + '" aria-label="' + l[2] + '" aria-pressed="' + (curLook() === l[0]) + '">' + l[1] + '</button>'; }).join("") + '</div>';
+  }
+  function setLook(l){
+    var prev = curLook();
+    try { localStorage.setItem("lgLook", l); } catch (e) {}
+    try { var u = new URL(location.href); u.searchParams.delete("look"); history.replaceState(null, "", u); } catch (e) {}
+    document.documentElement.setAttribute("data-look", l);
+    document.querySelectorAll(".look-sw button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-look") === l); });
+    // the home page runs the 3D hair only in the original look, so swap by reloading
+    if (page === "index" && prev !== l && (prev === "og" || l === "og")) location.reload();
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest(".look-sw button");
+    if (b) setLook(b.getAttribute("data-look"));
+  });
+
   var tbc = '<span class="tbc">To be confirmed</span>';
 
   document.getElementById("site-header").innerHTML =
@@ -20,8 +42,8 @@
     '<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>' +
     '<nav id="nav" aria-label="Main">' + nav.map(function(n){
       return '<a href="'+n[0]+'"'+(n[0].indexOf(page)===0?' aria-current="page"':'')+'>'+n[1]+'</a>';
-    }).join("") + '</nav>' +
-    '<a class="btn" href="'+S.bookingUrl+'">Book now</a></div>' +
+    }).join("") + lookSwitch("m") + '</nav>' +
+    '<a class="btn" href="'+S.bookingUrl+'">Book now</a>' + lookSwitch("d") + '</div>' +
     (isPreview() ? '<p class="review-banner">OWNER PREVIEW: content from the public GlossGenius page, awaiting owner review. Clients do not see this bar.</p>' : '');
 
   document.getElementById("site-footer").innerHTML =

@@ -3,6 +3,8 @@
 (function () {
   var hero = document.getElementById("hero3d");
   if (!hero) return;
+  // looks A and B use a photo hero instead; skip the 3D hair so it does not run hidden
+  if ((document.documentElement.getAttribute("data-look") || "og") !== "og") return;
   var stage = hero.querySelector(".stage");
   var canvas = document.getElementById("mirror-canvas");
   var mark = hero.querySelector(".wordmark");
