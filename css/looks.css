@@ -1,0 +1,104 @@
+/* Looks. Original look = style.css as is. html[data-look="a"] and [data-look="b"] re-skin the whole site.
+   Most of it is new colour and font values; the rest turns off gold 3D edges, swaps button shapes and swaps the home hero. */
+
+/* ---- the switcher (all looks) ---- */
+.look-sw{--sw-fg:var(--ink);--sw-on-bg:var(--accent);--sw-on-fg:#fff;display:inline-flex;align-items:center;flex:none;border:1px solid var(--sw-fg);border-radius:999px;overflow:hidden;font:600 .8rem "Jost",system-ui,sans-serif}
+.look-sw button{min-width:40px;min-height:40px;padding:0 10px;border:0;background:transparent;color:var(--sw-fg);font:inherit;letter-spacing:.06em;cursor:pointer}
+.look-sw button[aria-pressed="true"]{background:var(--sw-on-bg);color:var(--sw-on-fg)}
+.look-sw button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.look-sw-m{display:none}
+.look-sw-lab{display:none}
+@media(max-width:560px){
+  .look-sw-d{display:none}
+  nav .look-sw-m{display:inline-flex;align-self:flex-start;margin:10px 14px 4px}
+  nav .look-sw-lab{display:inline;margin:0 8px 0 0;padding-left:10px}
+}
+
+/* ---- hero swap: photo hero only in A and B ---- */
+.hero-look{display:none}
+html:is([data-look="a"],[data-look="b"]) .hero-look{display:block}
+html:is([data-look="a"],[data-look="b"]) .hero3d{display:none}
+html:is([data-look="a"],[data-look="b"]) .emblem{display:none}
+.hl-wide{display:block;width:100%;height:clamp(260px,42vw,520px);object-fit:cover;object-position:center 58%}
+.hl-eyebrow{margin:0 0 14px;font-size:.8rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.hl-h{font-size:clamp(2.4rem,5.4vw,4.4rem);line-height:1.08;letter-spacing:-.01em}
+.hl-lede{margin:22px 0 28px;max-width:30em;font-size:1.1rem}
+.hl-pics{display:flex;gap:16px;align-items:flex-end}
+.hl-pics img{flex:1 1 0;min-width:0;object-fit:cover}
+.hl-pics img:first-child{height:min(520px,60vw)}
+.hl-pics img:last-child{height:min(400px,46vw)}
+
+/* ---- shared by A and B: flat, calm, no gold 3D ---- */
+html:is([data-look="a"],[data-look="b"]) :is(.phero h1,.steps h3,.close h2,.split h2,.bk-title){text-shadow:none}
+html:is([data-look="a"],[data-look="b"]) :is(.pic,.tile,.svc-card,.fact){border-width:1px;box-shadow:none}
+html:is([data-look="a"],[data-look="b"]) .is-tilting{box-shadow:none!important}
+html:is([data-look="a"],[data-look="b"]) :is(.bk-svc,.bk-sum,.bk-demo,.bk-extra,.bk-day,.tour-card){box-shadow:none}
+html:is([data-look="a"],[data-look="b"]) .steps li{border-top-width:1px}
+html:is([data-look="a"],[data-look="b"]) footer{border-top-width:1px}
+html:is([data-look="a"],[data-look="b"]) section.close{border-block-width:0}
+html:is([data-look="a"],[data-look="b"]) .btn{border-width:1px;box-shadow:none;text-transform:uppercase;letter-spacing:.18em;font-size:.8rem;font-weight:500}
+html:is([data-look="a"],[data-look="b"]) .btn:hover,html:is([data-look="a"],[data-look="b"]) .btn:active{transform:none;box-shadow:none}
+html:is([data-look="a"],[data-look="b"]) .btn.big{font-size:.85rem;padding:14px 32px}
+html:is([data-look="a"],[data-look="b"]) nav a{text-transform:uppercase;letter-spacing:.16em;font-size:.8rem;font-weight:500;border-radius:0}
+html:is([data-look="a"],[data-look="b"]) .brand-mark{filter:none}
+html:is([data-look="a"],[data-look="b"]) .bk-steps li.now::before{color:#1f1805}
+
+/* ================= A: Forest & Arch ================= */
+html[data-look="a"]{--bg:#fbf9f5;--step1:#f1ede4;--step2:#e6e9dc;--step3:#e9e1cf;--ink:#2b2b27;--muted:#5c5b52;--accent:#3f5d4c;--accent-ink:#fff;
+  --cream:#3f5d4c;--cream-ink:#f4efe4;--plum:#2c4336;--gold:#a98a52;--gold-lo:#7d6330;--gold-hi:#d9c79c;--gold-grad:linear-gradient(#a98a52,#a98a52)}
+html[data-look="a"] :is(h1,h2,h3,.brand,.line strong,.svc-price,.bk-total strong,.ph strong,.shade-name,.tour-card strong){font-family:"Playfair Display",Georgia,serif;font-weight:400;letter-spacing:0}
+html[data-look="a"] :is(h1,h2,h3){color:var(--accent)}
+html[data-look="a"] section.close :is(h2,p){color:#f4efe4}
+html[data-look="a"] :is(.svc-card h3,.fact dt,.line strong,.step-n){color:var(--accent)}
+html[data-look="a"] .steps h3{font-style:italic}
+html[data-look="a"] .bar{background:var(--accent);box-shadow:none}
+html[data-look="a"] .brand,html[data-look="a"] .bar .brand-by{color:#f4efe4}
+html[data-look="a"] .brand-mark{filter:brightness(0) invert(1)}
+html[data-look="a"] nav a{color:#f4efe4}
+html[data-look="a"] nav a:hover,html[data-look="a"] nav a[aria-current]{background:rgba(255,255,255,.12)}
+html[data-look="a"] nav a[aria-current]{box-shadow:inset 0 -2px 0 var(--gold-hi)}
+html[data-look="a"] .menu-btn{background:rgba(255,255,255,.16);color:#f4efe4;border-radius:0}
+html[data-look="a"] .bar .look-sw{--sw-fg:#f4efe4;--sw-on-bg:#f4efe4;--sw-on-fg:#2c4336}
+@media(max-width:900px){html[data-look="a"] nav{background:var(--accent)}}
+@media(max-width:560px){html[data-look="a"] nav .look-sw-m{--sw-fg:#f4efe4;--sw-on-bg:#f4efe4;--sw-on-fg:#2c4336}html[data-look="a"] nav .look-sw-lab{color:#f4efe4}}
+html[data-look="a"] .btn{background:var(--accent);border-color:var(--accent);color:#f4efe4;border-radius:0}
+html[data-look="a"] .bar .btn,html[data-look="a"] section.close .btn{background:#f4efe4;border-color:#f4efe4;color:#2c4336}
+html[data-look="a"] .btn:hover{background:#2c4336;border-color:#2c4336;color:#f4efe4}
+html[data-look="a"] .bar .btn:hover,html[data-look="a"] section.close .btn:hover{background:#fff;border-color:#fff;color:#2c4336}
+html[data-look="a"] .chips button{border-radius:0;border:1px solid var(--gold);background:transparent}
+html[data-look="a"] .chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+/* hero A: green band, wide photo, centred intro */
+html[data-look="a"] .hl-band{background:var(--accent);color:#f4efe4;text-align:center;padding:clamp(44px,8vw,84px) var(--pad)}
+html[data-look="a"] .hl-title{margin:0;font:400 clamp(2.6rem,7.5vw,6rem)/1 "Playfair Display",Georgia,serif;letter-spacing:.04em;text-transform:uppercase}
+html[data-look="a"] .hl-by{margin:14px 0 0;font-size:.85rem;letter-spacing:.55em;text-transform:uppercase;color:#dfe6dc}
+html[data-look="a"] .hl-body{max-width:780px;text-align:center;padding-block:clamp(48px,8vw,96px)}
+html[data-look="a"] .hl-lede{margin-inline:auto}
+html[data-look="a"] .hl-pics{display:none}
+/* arched photos */
+html[data-look="a"] :is(.band .pic,.split .pic,.close .pic,.brandie){border:0;border-radius:999px 999px 0 0}
+html[data-look="a"] footer{background:var(--step1)}
+
+/* ================= B: Calm Gallery ================= */
+html[data-look="b"]{--bg:#f4f3f2;--step1:#ebe8e4;--step2:#e2ded8;--step3:#d9d4cc;--ink:#3b362f;--muted:#625b50;--accent:#5c5448;--accent-ink:#fff;
+  --cream:#ebe8e4;--cream-ink:#3b362f;--plum:#5c5448;--gold:#a89b86;--gold-lo:#6e665a;--gold-hi:#c9c2b7;--gold-grad:linear-gradient(#c9c2b7,#c9c2b7)}
+html[data-look="b"] :is(h1,h2,h3,.brand,.line strong,.svc-price,.bk-total strong,.ph strong,.shade-name,.tour-card strong){font-weight:400;letter-spacing:0}
+html[data-look="b"] .steps h3{font-style:normal}
+html[data-look="b"] :is(.phero h1,.close h2,.bk-title)::after{display:none}
+html[data-look="b"] .bar{box-shadow:0 1px 0 var(--gold-hi)}
+html[data-look="b"] .brand-mark{filter:grayscale(1) contrast(.9)}
+html[data-look="b"] nav a:hover,html[data-look="b"] nav a[aria-current]{background:transparent;box-shadow:inset 0 -1px 0 var(--ink)}
+html[data-look="b"] .btn{background:transparent;border-color:var(--ink);color:var(--ink);border-radius:999px}
+html[data-look="b"] .btn:hover{background:var(--ink);color:#fff}
+html[data-look="b"] .bar .btn{padding:8px 20px}
+html[data-look="b"] .chips button{background:transparent;border:1px solid var(--gold);border-radius:999px}
+html[data-look="b"] .chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+html[data-look="b"] .hl-band{display:none}
+html[data-look="b"] .hl-wide{display:none}
+html[data-look="b"] .hl-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(40px,6vw,88px)}
+@media(max-width:860px){html[data-look="b"] .hl-body{grid-template-columns:1fr}}
+html[data-look="b"] .hl-h{font-weight:300}
+html[data-look="b"] footer{background:#5c5448;color:#f1ece4}
+html[data-look="b"] footer strong{color:#fff}
+html[data-look="b"] footer a{color:#f1ece4}
+html[data-look="b"] footer .old-site{border-color:#d8cfc1;color:#f1ece4}
+html[data-look="b"] footer .old-site:hover{background:#f1ece4;color:#3b362f}
