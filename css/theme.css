@@ -1,0 +1,74 @@
+/* Final look (owner's pick, Dec 2026): "A + B".
+   B: calm greige ground, lots of space, rounded pill buttons, thin lines, dark brown footer.
+   A: forest green header and booking band, Playfair Display headings in green, arched photos.
+   Loaded after style.css; :root raises specificity so these win without !important. */
+
+:root{--bg:#f4f3f2;--step1:#ebe8e4;--step2:#e2ded8;--step3:#d9d4cc;--ink:#33302a;--muted:#5f594f;--accent:#3f5d4c;--accent-ink:#fff;
+  --cream:#3f5d4c;--cream-ink:#f4efe4;--plum:#2c4336;--gold:#a98a52;--gold-lo:#7d6330;--gold-hi:#d9c79c;--gold-grad:linear-gradient(#c9c2b7,#c9c2b7);
+  --line:#c9c2b7;--green-dk:#2c4336;--paper:#f4efe4}
+
+/* ---- type ---- */
+:root :is(h1,h2,h3,.brand,.line strong,.svc-price,.bk-total strong,.ph strong,.shade-name,.tour-card strong,.story strong){font-family:"Playfair Display",Georgia,serif;font-weight:400;letter-spacing:0}
+:root :is(h1,h2,h3){color:var(--accent)}
+:root :is(.svc-card h3,.fact dt,.line strong){color:var(--accent)}
+:root .steps h3{font-style:italic}
+:root :is(.phero h1,.steps h3,.close h2,.split h2,.bk-title){text-shadow:none}
+:root :is(.phero h1,.close h2,.bk-title)::after{display:none}
+
+/* ---- flat and calm: no gold 3D edges, glare or spinning emblem ---- */
+:root :is(.pic,.tile,.svc-card,.fact){border-width:1px;box-shadow:none}
+:root .is-tilting{box-shadow:none!important}
+:root :is(.bk-svc,.bk-sum,.bk-demo,.bk-extra,.bk-day,.tour-card){box-shadow:none}
+:root :is(.bk-svc,.bk-sum,.bk-demo,.tour-card){border-width:1px}
+:root .steps li{border-top-width:1px}
+:root section.close{border-block-width:0}
+:root .emblem{display:none}
+:root .bk-steps li.now::before{color:#1f1805}
+
+/* ---- header: forest green band (A) ---- */
+:root .bar{background:var(--accent);box-shadow:none}
+:root .brand,:root .bar .brand-by{color:var(--paper)}
+:root .brand-mark{filter:brightness(0) invert(1)}
+:root nav a{color:var(--paper);text-transform:uppercase;letter-spacing:.16em;font-size:.8rem;font-weight:500;border-radius:0}
+:root nav a:hover,:root nav a[aria-current]{background:rgba(255,255,255,.12)}
+:root nav a[aria-current]{box-shadow:inset 0 -2px 0 var(--gold-hi)}
+:root .menu-btn{background:rgba(255,255,255,.16);color:var(--paper);border-radius:999px}
+@media(max-width:900px){:root nav{background:var(--accent)}}
+
+/* ---- buttons: pills (B) in green (A) ---- */
+:root .btn{background:var(--accent);border:1px solid var(--accent);color:var(--paper);border-radius:999px;box-shadow:none;
+  text-transform:uppercase;letter-spacing:.18em;font-size:.8rem;font-weight:500}
+:root .btn:hover{background:var(--green-dk);border-color:var(--green-dk);color:var(--paper);transform:none;box-shadow:none}
+:root .btn:active{transform:none;box-shadow:none}
+:root .btn.big{font-size:.85rem;padding:14px 32px}
+:root .btn.alt2,:root .btn.alt{background:transparent;border-color:var(--ink);color:var(--ink)}
+:root .btn.alt2:hover,:root .btn.alt:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+:root .bar .btn,:root section.close .btn{background:var(--paper);border-color:var(--paper);color:var(--green-dk)}
+:root .bar .btn:hover,:root section.close .btn:hover{background:#fff;border-color:#fff;color:var(--green-dk)}
+:root .chips button{background:transparent;border:1px solid var(--line);border-radius:999px}
+:root .chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root .shade-list button[aria-pressed="true"]{background:var(--accent);color:#fff}
+
+/* ---- home hero: calm two-column intro with two tall arched photos (B + A) ---- */
+.hl-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(40px,6vw,88px)}
+@media(max-width:860px){.hl-body{grid-template-columns:1fr}}
+.hl-eyebrow{margin:0 0 14px;font-size:.8rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.hl-h{font-size:clamp(2.4rem,5.4vw,4.4rem);line-height:1.08}
+.hl-lede{margin:22px 0 28px;max-width:30em;font-size:1.1rem}
+.hl-cta{display:flex;flex-wrap:wrap;gap:12px;margin:0}
+.hl-pics{display:flex;gap:16px;align-items:flex-end}
+.hl-pics img{flex:1 1 0;min-width:0;object-fit:cover;border-radius:999px 999px 0 0}
+.hl-pics img:first-child{height:min(520px,60vw)}
+.hl-pics img:last-child{height:min(400px,46vw)}
+
+/* ---- arched photos (A) ---- */
+:root :is(.band .pic,.split .pic,.close .pic,.brandie){border:0;border-radius:999px 999px 0 0}
+:root .phero .pic{border:0;border-radius:999px 999px 0 0}
+
+/* ---- booking band: green (A); footer: dark brown (B) ---- */
+:root section.close :is(h2,p){color:var(--paper)}
+:root footer{background:#5c5448;color:#f1ece4;border-top:0}
+:root footer strong{color:#fff}
+:root footer a{color:#f1ece4}
+:root footer .old-site{border-color:#d8cfc1;color:#f1ece4}
+:root footer .old-site:hover{background:#f1ece4;color:var(--ink)}

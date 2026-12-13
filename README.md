@@ -17,7 +17,8 @@ Plain static HTML/CSS/JS. No build step. Booking stays on GlossGenius.
 - Booking: every Book button goes to the site's own booking page (`book.html`, `SALON.bookingUrl`). The booking page's last step thanks the client and then sends them to GlossGenius (`SALON.glossGeniusBookUrl`). Hand each request to the CRM by defining `window.LG_SUBMIT_LEAD(lead)` (see `submitLead` in `js/book.js`). The footer has an "Old website" button linking her GlossGenius site (`SALON.oldSiteUrl`) for reference only.
 - Run locally: `python3 -m http.server 8431`
 - Every service/price/duration came from the public GlossGenius page on 2026-10-25. Unapproved. Null fields show "To be confirmed".
-- Pages carry `noindex`. Remove it, add canonical, og:image and LocalBusiness JSON-LD after owner approval and domain pick.
+- Live since 2026-12-13: pages can be found by Google. `sitemap.xml` lists every page; submit it in Google Search Console.
+- Look: the owner picked the "A + B" design (green header and booking band, Playfair headings, arched photos, calm greige pages, pill buttons, brown footer). It lives in `css/theme.css`, loaded after `css/style.css`.
 - No GlossGenius API/export/CRM work here. That is Phase 3 discovery.
 
 ## Owner-only draft bar
@@ -53,11 +54,11 @@ Only publish photos the owner approved and the client agreed to share.
 - `ribbons.jpg` and `plaster.jpg` are spare backgrounds for later.
 
 ## Phase 3: 3D hair
-- **Hair locks in the hero** (`js/hero3d.js`, section "hair"): six locks of nine silky strands each, drawn in code in Brandie's real tones (honey, copper, ash blonde, espresso, caramel). They sweep in from the corners behind the mirror, part around the pointer, and shrink away during the portal dive. Phones get fewer, thinner strands. Edit `LOCKS` to change colors and lanes.
+- (Removed at launch, 2026-12-13: the 3D hair hero and `js/hero3d.js` were replaced by a calm photo intro.) **Hair locks in the hero** (was `js/hero3d.js`): six locks of nine silky strands each, drawn in code in Brandie's real tones (honey, copper, ash blonde, espresso, caramel). They sweep in from the corners behind the mirror, part around the pointer, and shrink away during the portal dive. Phones get fewer, thinner strands. Edit `LOCKS` to change colors and lanes.
 - **Swatch ring** (`js/swatchring.js`, Gallery page "Find your shade"): a spinning 3D ring of 11 shades. Drag or tap to spin, it snaps to a shade, and "Show these photos" filters the gallery by that shade's tag (`SHADES` at the top of the file maps each shade to a gallery tag). The shade buttons under the ring are the keyboard and no-WebGL route.
 
 ## Round 4 changes
-- **Hero:** no mirror and no scroll-through. The page is one big shimmering "LOOKING GLASS" wordmark over the 3D hair locks; scrolling just moves to the next section (`js/hero3d.js`, hair only).
+- **Hero:** no mirror and no scroll-through. The page is one big shimmering "LOOKING GLASS" wordmark over the 3D hair locks; scrolling just moves to the next section. Replaced at launch by the photo intro.
 - **Hover:** the gold glare on cards, photos and tiles is gone. The tilt motion stays.
 - **Booking images:** `assets/book/` has one AI-made still life per service category (consultation, color, highlights, add-ons, smoothing, extensions), used on the booking page. They show tools, not hair results.
 - **3D tour:** `js/tour3d.js` on the Visit page. A simple 3D model of the studio, six stops, each showing a real photo. The 3D room is an illustration; the layout is simplified. Edit `STOPS` to change stops or captions.
