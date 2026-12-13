@@ -72,3 +72,45 @@
 :root footer a{color:#f1ece4}
 :root footer .old-site{border-color:#d8cfc1;color:#f1ece4}
 :root footer .old-site:hover{background:#f1ece4;color:var(--ink)}
+
+/* ---- polish: last bits of the old gold style on Gallery, Services, Booking and Visit ---- */
+/* before/after sliders: thin line, no shadow, arched top */
+:root .ba-row .ba-stage{border:1px solid var(--line);box-shadow:none}
+:root .ba-tag{font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:.7rem}
+:root .ba-knob{color:var(--accent)}
+/* shade picker and tour controls: outline pills and circles */
+:root .shade-list button{background:transparent;border:1px solid var(--line);font-weight:500}
+:root .shade-list button[aria-pressed="true"]{border-color:var(--accent)}
+:root :is(.shade-bar,.tour-bar)>button:not(.btn):not(.shade-go){background:transparent;border:1px solid var(--ink);color:var(--ink)}
+:root .shade-name{font-weight:400}
+:root .tour-dots button{border-color:var(--accent)}
+:root .tour-card{border:1px solid var(--line)}
+/* booking */
+:root .bk-demo{background:var(--step1);color:var(--ink);border:0;border-left:3px solid var(--accent)}
+:root .bk-steps li{background:transparent;border:1px solid var(--line);font-weight:500}
+:root .bk-steps li::before{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:500}
+:root .bk-steps li.now{background:var(--step1);border-color:var(--accent);color:var(--ink)}
+:root .bk-steps li.now::before{background:var(--accent);border-color:var(--accent);color:#fff}
+:root .bk-steps li.done::before{background:var(--accent);border-color:var(--accent);color:#fff}
+:root :is(.bk-svc,.bk-extra){border:1px solid var(--line);background:#fff}
+:root .bk-svc.picked,:root .bk-extra[aria-pressed="true"]{background:var(--step1);border-color:var(--accent)}
+:root .bk-info h3{color:var(--accent)}
+:root .bk-check{border:1px solid var(--accent);color:var(--accent);font-weight:500}
+:root .bk-extra[aria-pressed="true"] .bk-check{background:var(--accent);color:#fff}
+:root :is(.bk-xprice,.bk-meta strong,.bk-total strong){color:var(--ink)}
+:root .bk-day{border:1px solid var(--line);border-radius:999px}
+:root .bk-day[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root .bk-time{border:1px solid var(--line)}
+:root .bk-time[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:none}
+:root .bk-when{border-left-color:var(--accent)}
+:root :is(.bk-field input,.bk-field textarea){border:1px solid var(--line);border-radius:4px}
+:root .bk-field input:focus,:root .bk-field textarea:focus{border-color:var(--accent)}
+:root .bk-dep{background:var(--step1);color:var(--ink)}
+:root .bk-seal{background:var(--accent);border:0;box-shadow:none}
+:root .bk-icon svg{fill:var(--accent);stroke:var(--green-dk);filter:none}
+/* photo viewer */
+:root dialog#lightbox{border:1px solid var(--line)}
+:root dialog#lightbox .close{border:1px solid var(--ink);background:transparent}
+:root dialog#lightbox button:not(.close){border:1px solid var(--accent);background:var(--accent)}
+/* booking on phones: the day strip scrolls inside its box instead of widening the page (bug from before the redesign) */
+@media(max-width:900px){:root .bk-layout{grid-template-columns:minmax(0,1fr)}}
