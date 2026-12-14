@@ -189,3 +189,21 @@
 /* booking last step: text Brandie or book on GlossGenius */
 :root .bk-done-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
 @media(max-width:560px){:root .bk-done-btns .btn{width:100%;justify-content:center}}
+
+/* polish: less awkward spacing (home before/after, video row, services hero) */
+:root .sec-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:10px}
+:root .sec-row h2{margin-bottom:0}
+:root .sec-row .vid-toggle{margin:0;min-height:44px;padding:8px 18px;font-size:.8rem}
+:root .ba-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(24px,6vw,96px);align-items:center;padding-bottom:clamp(40px,6vw,88px)}
+:root .ba-split .ba-row{padding-bottom:0}
+:root .ba-split .ba-copy p{margin:0 0 16px}
+@media(max-width:760px){:root .ba-split{grid-template-columns:1fr}:root .ba-split .ba-row.solo .ba{margin-inline:auto}}
+:root .phero{padding-block:clamp(32px,5vw,72px)}
+:root .phero h1{font-size:clamp(2.6rem,5.6vw,5rem);line-height:1}
+:root .phero .pic{max-width:440px;justify-self:end;width:100%}
+:root .phero .pic img{width:100%;max-height:calc(100svh - 180px);object-fit:cover}
+@media(max-width:860px){:root .phero .pic{justify-self:stretch;max-width:none}:root .phero .pic img{max-height:60svh}}
+.hero-video .hl-media{max-height:min(640px,calc(100svh - 150px))}
+:root .loops{padding-bottom:clamp(24px,4vw,56px)}
+:root .ba-split{padding-top:clamp(24px,4vw,56px)}
+.hero-video .hl-media{max-height:min(640px,calc(100svh - 200px))}
