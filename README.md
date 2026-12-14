@@ -1,10 +1,10 @@
 # Looking Glass Salon
 
-## 👉 View the live site: https://mcgee2262.github.io/looking-glass-salon/
+## 👉 View the live site: https://brandieryan.com/
 
 The owner filled in her contact details, hours, story, policies and service edits on 2026-11-02 (Google Form). Her own form answers are not stored in this repo. Real appointments are made on GlossGenius: the site's booking page collects a request, thanks the client, then sends them to GlossGenius.
 
-Pages: [Home](https://mcgee2262.github.io/looking-glass-salon/) · [Services](https://mcgee2262.github.io/looking-glass-salon/services.html) · [Gallery](https://mcgee2262.github.io/looking-glass-salon/gallery.html) · [About](https://mcgee2262.github.io/looking-glass-salon/about.html) · [Visit](https://mcgee2262.github.io/looking-glass-salon/visit.html)
+Pages: [Home](https://brandieryan.com/) · [Services](https://brandieryan.com/services.html) · [Gallery](https://brandieryan.com/gallery.html) · [About](https://brandieryan.com/about.html) · [Visit](https://brandieryan.com/visit.html)
 
 Changes can take about a minute to appear after they are pushed.
 
