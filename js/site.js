@@ -238,7 +238,9 @@
       vidsHeld = !vidsHeld; vbtn.setAttribute("aria-pressed", vidsHeld); vbtn.textContent = vidsHeld ? "Play videos" : "Pause videos";
       if (vidsHeld) vids.forEach(function (v) { v.pause(); }); else checkVideos();
     });
-    loopsBox.insertAdjacentElement("afterend", vbtn);
+    var lh = loopsBox.parentNode.querySelector("h2");
+    if (lh) { var row = document.createElement("div"); row.className = "sec-row"; lh.parentNode.insertBefore(row, lh); row.appendChild(lh); row.appendChild(vbtn); }
+    else loopsBox.insertAdjacentElement("afterend", vbtn);
   }
   function checkVideos() {
     var vh = window.innerHeight || 800;

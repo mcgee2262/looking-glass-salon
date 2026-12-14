@@ -15,7 +15,7 @@ A Google Form for Brandie (Mama Ryan) that asks for everything the site still sh
 Only run it once. Every run makes a new copy of the form.
 
 ## Message to send her
-> Hi Mama Ryan! Your website is almost ready. Can you fill this out when you get a chance? It's the info I still need: address, hours, your story, policies and a quick check of your prices. Skip anything you're not sure about, and you can come back to change answers later. Text me any photos you want added. Here's the site so far: https://mcgee2262.github.io/looking-glass-salon/
+> Hi Mama Ryan! Your website is almost ready. Can you fill this out when you get a chance? It's the info I still need: address, hours, your story, policies and a quick check of your prices. Skip anything you're not sure about, and you can come back to change answers later. Text me any photos you want added. Here's the site so far: https://brandieryan.com/
 > [form link]
 
 ## When her answers come in

@@ -494,9 +494,6 @@ html{scroll-padding-top:84px}
   padding:14px max(var(--pad),calc((100% - 1440px)/2 + var(--pad)));
   box-shadow:0 1px 0 var(--gold-lo),0 8px 20px -14px rgba(50,56,44,.4);transition:padding .25s ease}
 .bar .brand-mark{transition:height .25s ease}
-.bar.is-scrolled{padding-block:6px}
-.bar.is-scrolled .brand-mark{height:34px}
-.bar.is-scrolled .brand-by{display:none}
 .bk-sum{top:88px}
 .float-book{display:none!important}
 @media(max-width:900px){
