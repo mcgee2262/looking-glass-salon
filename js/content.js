@@ -14,7 +14,7 @@ window.SALON = {
   location: {
     city: "Sterling, VA",
     address: "21430 Cedar Dr, Suite 214, Room 146, Sterling, VA 20164",
-    parking: "Looking Glass Salon is inside Blue Salon Suites, on the second floor of the building. Once you walk through the glass Blue Salon Suites doors, we are in Collection One: take the first left turn at the end of the hall."
+    parking: "Blue Salon Suites, 2nd floor. Through the glass doors, Collection One: first left at the end of the hall."
   },
   phone: { display: "(571) 331-0304", tel: "+15713310304" },
   email: "brandieryan1109@gmail.com",
@@ -33,7 +33,7 @@ window.SALON = {
   owner: {
     name: "Brandie Ryan", nickname: "Mama Ryan", role: "Owner and stylist",
     years: "25 years behind the chair",
-    bio: "Hi! I'm Brandie, owner of Looking Glass Salon. I have been behind the chair for 25 years. I got into the industry at 16, working as a receptionist at a local salon in Reston, and I fell in love with how a stylist can change someone's day by making them feel heard and seen, as well as beautiful.\n\nI trained at Graham Webb Academy and have continued my education with Vidal Sassoon, Bumble and bumble and Kevin Murphy. I stay on top of new trends, and I have the training and technical skills to get the best results.\n\nI come to every appointment with an open mind and a real sense of what that person needs, which often goes much deeper than just hair. My salon is a space where guests feel welcome and comfortable and I take pride in knowing they leave our appointment feeling better than when they came in.",
+    bio: "Hi! I'm Brandie, owner of Looking Glass Salon. I have been behind the chair for 25 years. I got into the industry at 16, working as a receptionist at a local salon in Reston, and I fell in love with how a stylist can change someone's day by making them feel heard and seen, as well as beautiful.\n\nI come to every appointment with an open mind and a real sense of what that person needs, which often goes much deeper than just hair. My salon is a space where guests feel welcome and comfortable and I take pride in knowing they leave our appointment feeling better than when they came in.",
     training: "Graham Webb Academy, with continuing education from Vidal Sassoon, Bumble and bumble and Kevin Murphy.",
     certified: "Certified in the Cezanne Keratin Smoothing System and Aqua Hair Extensions. Trained in Wella, Redken, Kevin Murphy and Goldwell color.",
     knownFor: "Blondes and highlights, balayage, color and color fixes, and cuts.",
@@ -42,11 +42,11 @@ window.SALON = {
     storeUrl: "https://shop.saloninteractive.com/store/LookingGlassSalonLLC"
   },
   policies: {
-    cancellation: "24 hours' notice is needed. Late cancellations and no-shows are charged half of the appointment price.",
-    deposits: "Deposits are only needed for extensions: $75 for a new tape-in installation and $175 for a tape-in move up.",
+    cancellation: "24 hours' notice. Late cancels and no-shows pay half.",
+    deposits: "Deposits only for extensions: $75 tape-in install, $175 move up.",
     payment: "Cash, credit or debit card, Apple Pay, Venmo and Zelle.",
-    guests: "Kids and guests are welcome to come along.",
-    consultation: "New guests only need a consultation before big changes or color fixes."
+    guests: "Kids and guests welcome.",
+    consultation: "Consult needed first for big changes or color fixes."
   },
   domain: null
 };
@@ -55,13 +55,13 @@ window.SALON = {
 // duration: minutes, null = hide. depositNote: text from the public page.
 window.SERVICES = [
   { cat: "Consultation & Cuts", items: [
-    {"name":"Consultation","price":"$0","duration":15,"desc":"For new guests who want to discuss service options to best suit their hair needs."},
-    {"name":"Women's Haircut & Blow Dry/Style","price":"$100+","duration":60,"desc":"A haircut shaped to you, finished with a blow dry and style."},
-    {"name":"Men's Haircut","price":"$70+","duration":45,"desc":"A men's haircut, shaped and finished."},
-    {"name":"Children's Cut (10 & under)","price":"$60+","duration":45,"desc":"A haircut for children 10 and under."},
-    {"name":"Shampoo & Blow Dry/Style","price":"$70+","duration":45,"desc":"A pampering shampoo and blow dry/style service."},
-    {"name":"Bang Trim","price":"$20","duration":15,"desc":"A precise bang trim to keep your style on point.","cat":"Consultation & Cuts"},
-    {"name":"Perm + Cut/Style","price":"$230+","duration":145,"desc":"A perm, with a cut and style."}
+    {"name":"Consultation","price":"$0","duration":15,"desc":"For new guests."},
+    {"name":"Women's Haircut & Blow Dry/Style","price":"$100+","duration":60,"desc":""},
+    {"name":"Men's Haircut","price":"$70+","duration":45,"desc":""},
+    {"name":"Children's Cut (10 & under)","price":"$60+","duration":45,"desc":""},
+    {"name":"Shampoo & Blow Dry/Style","price":"$70+","duration":45,"desc":""},
+    {"name":"Bang Trim","price":"$20","duration":15,"desc":"","cat":"Consultation & Cuts"},
+    {"name":"Perm + Cut/Style","price":"$230+","duration":145,"desc":""}
   ]},
   { cat: "Color", items: [
     {"name":"Color Retouch & Style","price":"$230+","duration":135,"desc":"Color gloss included unless specified. With a cut: $260+, 150 min."},
@@ -80,8 +80,8 @@ window.SERVICES = [
     {"name":"Cezanne Ultimate Blonde Treatment","price":"$400+","duration":180,"desc":"Lasts about 5 months. Blue-violet pigment to remove brassy shades while smoothing damaged hair.","cat":"Smoothing Treatments"}
   ]},
   { cat: "Extensions", items: [
-    {"name":"Tape Extension Installation","price":"$435+","duration":90,"desc":"$75.00 deposit required for new clients. First time installation of tape in hair extensions. Cost starts at $120 per 10 piece bundle, depending on length of hair, available in 14”, 20” and 24”. Installation is $175. Additional charge for custom color work. Average head is between 2-3 bundles depending on the desired look."},
-    {"name":"Tape Extension Move Up","price":"$250+","duration":150,"desc":"$175.00 deposit required. Hair tape in extensions is removed, washed, and reinstalled. Hair can last up to a year with 6-8 week maintenance and proper care."},
+    {"name":"Tape Extension Installation","price":"$435+","duration":90,"desc":"$75 deposit for new clients. Install $175 plus bundles from $120 (14”, 20”, 24”); most heads take 2–3. Custom color extra."},
+    {"name":"Tape Extension Move Up","price":"$250+","duration":150,"desc":"$175 deposit. Removed, washed and reinstalled. Lasts up to a year with care every 6–8 weeks."},
     {"name":"Sew-In Micro Weft Installation","price":"$500+","duration":180,"desc":"Hair not included. Starting price; varies by number of rows."},
     {"name":"Sew-In Micro Weft Removal","price":"$75","duration":30,"desc":"Removal only. Does not include putting wefts back in.","cat":"Extensions"}
   ]}
@@ -111,7 +111,7 @@ window.MORE_SERVICES = [
   {"name":"Face Frame Highlight + Cut/Style","price":"$260","duration":150,"desc":"Gloss included unless specified.","cat":"Highlights & Balayage"},
   {"name":"Balayage + Cut/Style","price":"$400","duration":210,"desc":"Gloss included unless specified.","cat":"Highlights & Balayage"},
   {"name":"Express Blonde Keratin Treatment","price":"$200+","duration":120,"desc":"Quick keratin treatment made for blondes, smooths and tones without added warmth.","cat":"Smoothing Treatments"},
-  {"name":"Tape Extension Removal / Reinstall","price":"$250+","duration":150,"desc":"$175.00 deposit required. Hair tape in extensions is removed, washed, and reinstalled. Hair can last up to a year with 6-8 week maintenance and proper care.","cat":"Extensions"}
+  {"name":"Tape Extension Removal / Reinstall","price":"$250+","duration":150,"desc":"$175 deposit. Removed, washed and reinstalled. Lasts up to a year with care every 6–8 weeks.","cat":"Extensions"}
 ];
 
 // Gallery: photos live in assets/gallery/. For each one set src, alt (what the photo shows,
