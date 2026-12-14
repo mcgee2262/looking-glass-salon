@@ -78,3 +78,6 @@ The top bar (`.bar`, built in `js/site.js`) stays pinned on every page. After yo
 
 ## After you change a script or stylesheet
 GitHub Pages lets browsers keep each file for 10 minutes, so a visitor can briefly see a new page with an old script. Every `js/` and `css/` link in the HTML ends in `?v=<date>`. Change that tag in every page (search for the old one) whenever you edit a script or stylesheet.
+
+## Screenshot check
+`node scripts/check-pages.js` opens all 6 pages at phone (390px) and computer (1280px) size and fails if a page scrolls sideways, has a script error, or shows a broken image. Screenshots go to `.screens/` (not committed). Claude Code runs it automatically before every `git push` (hook in `.claude/settings.json`) and blocks the push if it fails. It needs Node and Playwright; without Playwright it skips.
