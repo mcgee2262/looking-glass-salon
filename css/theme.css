@@ -185,3 +185,7 @@
 .ft-where,.ft-hours{margin:6px 0}
 /* F23: Cormorant is no longer loaded; its few remaining uses switch to Playfair */
 :root :is(.brand-by,.sig,.tour-card strong,.faq summary,.hero-photo figcaption,.other-side .through,.other-side .sub,.hero3d .tagline){font-family:"Playfair Display",Georgia,serif}
+
+/* booking last step: text Brandie or book on GlossGenius */
+:root .bk-done-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+@media(max-width:560px){:root .bk-done-btns .btn{width:100%;justify-content:center}}
