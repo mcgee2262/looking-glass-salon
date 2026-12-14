@@ -29,7 +29,9 @@
     '<p>' + (S.phone ? '<a href="tel:' + esc(S.phone.tel) + '">' + esc(S.phone.display) + '</a>' : '') +
       (S.social.instagram ? ' · <a href="https://www.instagram.com/' + esc(S.social.instagram) + '/" target="_blank" rel="noopener">Instagram</a>' : '') +
       (S.social.tiktok ? ' · <a href="https://www.tiktok.com/@' + esc(S.social.tiktok) + '" target="_blank" rel="noopener">TikTok</a>' : '') + '</p>' +
-    '<p><a href="'+S.bookingUrl+'">Book an appointment</a> <a class="old-site" href="'+S.oldSiteUrl+'" target="_blank" rel="noopener">Old website <span aria-hidden="true">\u2197</span></a></p>';
+    '<p class="ft-where">' + esc(S.location.address) + ' · <a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(S.location.address) + '" target="_blank" rel="noopener">Directions</a></p>' +
+    '<p class="ft-hours">' + S.hours.filter(function (h) { return h.open !== null; }).map(function (h) { return esc(h.day.slice(0, 3)) + ' ' + esc(h.text); }).join(" · ") + '</p>' +
+    '<p><a class="btn ft-book" href="'+S.bookingUrl+'">Book an appointment</a> <a class="old-site" href="'+S.oldSiteUrl+'" target="_blank" rel="noopener">Old website <span aria-hidden="true">\u2197</span></a></p>';
 
   // the bar stays pinned; it gets slimmer once the page is scrolled
   var bar = document.querySelector(".bar");
@@ -49,6 +51,22 @@
   document.querySelectorAll("[data-book]").forEach(function(a){
     a.href = S.bookingUrl;
   });
+
+  // home fact strip: built from content.js so prices and place stay in one spot
+  var fx = document.querySelector("[data-facts]");
+  if (fx) {
+    var flat = []; window.SERVICES.forEach(function (g) { g.items.forEach(function (i) { flat.push({ n: i.name, p: i.price, c: g.cat, d: i.duration }); }); });
+    var num = function (p) { return p ? parseFloat(String(p).replace(/[^0-9.]/g, "")) : NaN; };
+    var consult = flat.filter(function (i) { return /^Consultation$/i.test(i.n); })[0];
+    var cut = flat.filter(function (i) { return /Women's Haircut/i.test(i.n); })[0];
+    var bits = [];
+    if (consult && num(consult.p) === 0) bits.push("Free " + (consult.d ? consult.d + "-min " : "") + "consult");
+    if (cut && cut.p) bits.push("Cuts from $" + num(cut.p));
+    var color = flat.filter(function (i) { return /^Color Retouch & Style$/i.test(i.n); })[0];
+    if (color && num(color.p) > 0) bits.push("Color from $" + num(color.p));
+    bits.push("Blue Salon Suites, " + S.location.city.replace(/,.*/, ""));
+    fx.textContent = bits.join(" \u00b7 ");
+  }
 
   var el = document.getElementById("services");
   if (el) {
@@ -73,7 +91,10 @@
       }).join("");
       chips.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) show(b.dataset.cat); });
     }
-    show("All", true);
+    var want = (/[?&]cat=([^&]*)/.exec(location.search) || [])[1];
+    want = want ? decodeURIComponent(want.replace(/\+/g, " ")) : "";
+    var hasCat = window.SERVICES.some(function (g) { return g.cat === want; });
+    show(hasCat ? want : "All", true);
     el.addEventListener("keydown", function () {});
   }
 
@@ -196,7 +217,18 @@
 
   // video loops: load and play only near the screen, pause when far away; reduced-motion users keep the poster
   var calmVideo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var vids = Array.prototype.slice.call(document.querySelectorAll("video[data-src]"));
+  var vids = Array.prototype.slice.call(document.querySelectorAll("video[data-src]:not([data-tap])"));
+  document.querySelectorAll("video[data-tap]").forEach(function (v) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "loop-play"; b.setAttribute("aria-label", "Play: " + (v.getAttribute("aria-label") || "video"));
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>';
+    v.insertAdjacentElement("afterend", b);
+    b.addEventListener("click", function () {
+      if (!v.getAttribute("src")) v.setAttribute("src", v.dataset.src);
+      if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); b.classList.add("is-on"); b.setAttribute("aria-label", "Pause: " + (v.getAttribute("aria-label") || "video")); }
+      else { v.pause(); b.classList.remove("is-on"); b.setAttribute("aria-label", "Play: " + (v.getAttribute("aria-label") || "video")); }
+    });
+  });
   var vidsHeld = false;
   var loopsBox = document.querySelector(".loops");
   if (loopsBox && !calmVideo) {
