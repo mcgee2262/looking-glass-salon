@@ -77,7 +77,7 @@ function buildSalonForm() {
     "Hi Brandie! This fills in the parts of your new website that still say \"To be confirmed\".\n\n" +
     "Skip anything you're not sure about. You can come back and change your answers later " +
     "with the link you get at the end.\n\n" +
-    "See the site here: https://mcgee2262.github.io/looking-glass-salon/");
+    "See the site here: https://brandieryan.com/");
   form.setProgressBar(true);
   form.setAllowResponseEdits(true);
   form.setCollectEmail(false);
