@@ -26,16 +26,29 @@
 <body data-page="index">
 <header id="site-header"></header>
 <main id="main">
-<section class="hero-look" aria-label="Looking Glass Salon">
+<section class="hero-look hero-video" aria-label="Looking Glass Salon">
 <div class="hl-body wrap">
 <div class="hl-copy">
-<p class="hl-eyebrow">Sterling, Virginia</p>
 <h1 class="hl-h">A quiet room for beautiful hair</h1>
-<p class="hl-lede">Color, blonding and cuts by Brandie Ryan, in a private suite where it is just you and your stylist.</p>
+<p class="hl-lede">Color, blonding and cuts by Brandie Ryan in Sterling, Virginia, in a private suite where it is just you and your stylist.</p>
 <p class="hl-cta"><a class="btn big" data-book>Book now</a> <a class="btn big alt2" href="services.html">See services</a></p>
 </div>
-<div class="hl-pics"><img fetchpriority="high" src="assets/studio/studio-1.jpg" width="1050" height="1400" alt="A styling chair facing two round mirrors" decoding="async"><img loading="lazy" src="assets/studio/studio-2.jpg" width="1050" height="1400" alt="A cozy lounge corner in the salon" decoding="async"></div>
+<div class="hl-media">
+<video class="hl-video" muted loop playsinline preload="metadata" poster="assets/video/room.jpg" aria-hidden="true" tabindex="-1"><source src="assets/video/room.mp4" type="video/mp4"></video>
+<button class="hl-pause" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="i-pause" d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/><path class="i-play" d="M8 5l11 7-11 7z" fill="currentColor"/></svg><span class="hl-pause-t">Pause video</span></button>
 </div>
+</div>
+<script>
+(function(){
+  var v=document.querySelector('.hl-video'),b=document.querySelector('.hl-pause');if(!v||!b)return;
+  var t=b.querySelector('.hl-pause-t');
+  function set(p){b.setAttribute('aria-pressed',p?'true':'false');t.textContent=p?'Play video':'Pause video';b.classList.toggle('is-paused',p)}
+  b.hidden=false;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){set(true)}
+  else{var r=v.play();if(r&&r.catch)r.catch(function(){set(true)});set(false)}
+  b.addEventListener('click',function(){if(v.paused){v.play();set(false)}else{v.pause();set(true)}});
+})();
+</script>
 </section>
 <section class="wrap work-h"><h2 class="rv">Recent work</h2><a class="svc-book rv" href="gallery.html">See the gallery <span aria-hidden="true">→</span></a><a class="svc-book rv" href="gallery.html#shades">Find your shade <span aria-hidden="true">→</span></a></section>
 <section class="band wrap" aria-label="Recent work">

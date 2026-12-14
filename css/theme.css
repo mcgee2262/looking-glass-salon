@@ -114,3 +114,28 @@
 :root dialog#lightbox button:not(.close){border:1px solid var(--accent);background:var(--accent)}
 /* booking on phones: the day strip scrolls inside its box instead of widening the page (bug from before the redesign) */
 @media(max-width:900px){:root .bk-layout{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- home hero: Brandie's room video (portrait clip) ---- */
+/* computer: the video plays inside the tall arch beside the words */
+.hero-video .hl-media{position:relative;justify-self:center;width:min(100%,420px);aspect-ratio:9/16;max-height:min(640px,78vh);
+  border-radius:999px 999px 0 0;overflow:hidden;background:var(--step2) url(../assets/video/room.jpg) center/cover}
+.hero-video .hl-video{display:block;width:100%;height:100%;object-fit:cover}
+.hl-pause{position:absolute;right:14px;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;
+  border:1px solid rgba(244,239,228,.6);border-radius:999px;background:rgba(28,40,33,.62);color:var(--paper);font:inherit;font-size:.85rem;cursor:pointer}
+.hl-pause:hover{background:rgba(28,40,33,.8)}
+.hl-pause:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+.hl-pause .i-play,.hl-pause.is-paused .i-pause{display:none}
+.hl-pause.is-paused .i-play{display:inline}
+/* phone: the video fills the first screen behind the words */
+@media(max-width:860px){
+  .hero-video{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100svh - 64px);display:flex;align-items:flex-end}
+  .hero-video .hl-body{position:static;width:100%;padding-block:40px 32px}
+  .hero-video .hl-media{position:absolute;inset:0;z-index:-1;width:auto;max-height:none;aspect-ratio:auto;border-radius:0}
+  .hero-video .hl-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,40,33,.12) 0%,rgba(28,40,33,.3) 30%,rgba(28,40,33,.74) 52%,rgba(28,40,33,.9) 100%)}
+  .hero-video .hl-pause{top:14px;bottom:auto}
+  .hero-video .hl-h{color:var(--paper)}
+  .hero-video .hl-lede{color:#efe9dd}
+  .hero-video .hl-cta .btn:not(.alt2){background:var(--paper);border-color:var(--paper);color:var(--green-dk)}
+  .hero-video .btn.alt2{border-color:var(--paper);color:var(--paper);background:transparent}
+  .hero-video .btn.alt2:hover{background:var(--paper);color:var(--green-dk)}
+}
