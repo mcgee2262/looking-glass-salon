@@ -122,7 +122,7 @@
     for (var k = 1; days.length < 14; k++) { var d = new Date(today); d.setDate(today.getDate() + k); days.push(d); }
     if (!st.date) st.date = days.filter(function (d) { return !isClosed(d); })[0];
     var open = !isClosed(st.date);
-    panel.innerHTML = back(2) + '<h2>Pick your preferred day and time</h2><p class="bk-muted">This is the time you would like. You will lock in the exact time on GlossGenius in the last step.</p>' +
+    panel.innerHTML = back(2) + '<h2>Pick your preferred day and time</h2><p class="bk-muted">These are not live openings. Pick what suits you; you will choose a real open time on GlossGenius in the last step.</p>' +
       '<div class="bk-days" role="group" aria-label="Dates">' + days.map(function (d, i) {
         var closed = isClosed(d), on = +d === +st.date;
         return '<button type="button" class="bk-day" data-day="' + i + '" aria-pressed="' + on + '"' + (closed ? ' disabled' : '') +
@@ -130,7 +130,7 @@
           '</small><strong>' + d.getDate() + '</strong><small>' + (closed ? "Closed" : d.toLocaleDateString("en-US", { month: "short" })) + '</small></button>';
       }).join("") + '</div>' +
       '<h3 class="bk-sub">' + fmtDate(st.date) + '</h3>' +
-      (open ? '<div class="bk-times" role="group" aria-label="Times">' + slots(st.date).map(function (s) {
+      (open ? '<div class="bk-times" role="group" aria-label="Preferred times">' + slots(st.date).map(function (s) {
         return '<button type="button" class="bk-time" data-time="' + s.t + '" aria-pressed="' + (st.time === s.t) + '"' + (s.open ? '' : ' disabled aria-label="' + s.t + ', taken"') + '>' + s.t + '</button>';
       }).join("") + '</div>' : '<p>Closed this day.</p>') +
       '<p class="bk-next"><button type="button" class="btn big" data-go="4"' + (st.time ? '' : ' disabled') + '>Continue</button></p>';
@@ -170,19 +170,11 @@
     var url = window.SALON.glossGeniusBookUrl, first = st.who && st.who.name ? st.who.name.split(" ")[0] : "";
     submitLead({ name: st.who.name, phone: st.who.phone, email: st.who.email, notes: st.who.notes,
       service: st.svc.name, extras: st.extras.map(function (x) { return x.name; }), preferredDate: fmtDate(st.date), preferredTime: st.time });
-    panel.innerHTML = '<div class="bk-done"><div class="bk-seal" aria-hidden="true">✓</div><h2>Thank you' + (first ? ', ' + esc(first) : '') + '!</h2>' +
-      '<p>We have your request for <strong>' + esc(st.svc.name) + '</strong>' + (st.extras.length ? ' with ' + st.extras.map(function (x) { return esc(x.name); }).join(", ") : '') +
-      ', around ' + fmtDate(st.date) + ' at ' + st.time + '.</p>' +
-      '<p>One more step: finish your booking on GlossGenius to lock in your time. Pick the same service there.</p>' +
-      '<p class="bk-muted" id="bk-count">Taking you there in <span id="bk-secs">8</span> seconds.</p>' +
-      '<p class="bk-next"><a class="btn big" href="' + esc(url) + '">Continue to GlossGenius</a> <button type="button" class="btn alt" data-stay>Stay on this page</button></p></div>';
-    var secs = 8;
-    stopTimer();
-    timer = setInterval(function () {
-      secs--;
-      var el = document.getElementById("bk-secs"); if (el) el.textContent = secs;
-      if (secs <= 0) { stopTimer(); window.location.href = url; }
-    }, 1000);
+    panel.innerHTML = '<div class="bk-done"><h2>Almost done' + (first ? ', ' + esc(first) : '') + '</h2>' +
+      '<p>You picked <strong>' + esc(st.svc.name) + '</strong>' + (st.extras.length ? ' with ' + st.extras.map(function (x) { return esc(x.name); }).join(", ") : '') +
+      ', ideally ' + fmtDate(st.date) + ' around ' + st.time + '.</p>' +
+      '<p><strong>You are not booked yet.</strong> Book this time on Brandie\'s GlossGenius calendar to lock it in. Choose the same service there.</p>' +
+      '<p class="bk-next"><a class="btn big" href="' + esc(url) + '">Finish booking on GlossGenius</a></p></div>';
   }
 
   panel.addEventListener("click", function (e) {

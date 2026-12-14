@@ -114,3 +114,74 @@
 :root dialog#lightbox button:not(.close){border:1px solid var(--accent);background:var(--accent)}
 /* booking on phones: the day strip scrolls inside its box instead of widening the page (bug from before the redesign) */
 @media(max-width:900px){:root .bk-layout{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- home hero: Brandie's room video (portrait clip) ---- */
+/* computer: the video plays inside the tall arch beside the words */
+.hero-video .hl-media{position:relative;justify-self:center;width:min(100%,420px);aspect-ratio:9/16;max-height:min(640px,78vh);
+  border-radius:999px 999px 0 0;overflow:hidden;background:var(--step2) url(../assets/video/room.jpg) center/cover}
+.hero-video .hl-video{display:block;width:100%;height:100%;object-fit:cover}
+.hl-pause{position:absolute;right:14px;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;
+  border:1px solid rgba(244,239,228,.6);border-radius:999px;background:rgba(28,40,33,.62);color:var(--paper);font:inherit;font-size:.85rem;cursor:pointer}
+.hl-pause:hover{background:rgba(28,40,33,.8)}
+.hl-pause:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+.hl-pause .i-play,.hl-pause.is-paused .i-pause{display:none}
+.hl-pause.is-paused .i-play{display:inline}
+/* phone: the video fills the first screen behind the words */
+@media(max-width:860px){
+  .hero-video{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100svh - 64px);display:flex;align-items:flex-end}
+  .hero-video .hl-body{position:static;width:100%;padding-block:40px 32px}
+  .hero-video .hl-media{position:absolute;inset:0;z-index:-1;width:auto;max-height:none;aspect-ratio:auto;border-radius:0}
+  .hero-video .hl-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,40,33,.12) 0%,rgba(28,40,33,.3) 30%,rgba(28,40,33,.74) 52%,rgba(28,40,33,.9) 100%)}
+  .hero-video .hl-pause{top:14px;bottom:auto}
+  .hero-video .hl-h{color:var(--paper)}
+  .hero-video .hl-lede{color:#efe9dd}
+  .hero-video .hl-cta .btn:not(.alt2){background:var(--paper);border-color:var(--paper);color:var(--green-dk)}
+  .hero-video .btn.alt2{border-color:var(--paper);color:var(--paper);background:transparent}
+  .hero-video .btn.alt2:hover{background:var(--paper);color:var(--green-dk)}
+}
+
+/* ---- critique fixes (2026-12-14) ---- */
+/* F8: focus ring visible on the green header, green close band and brown footer */
+:root :is(.bar,section.close,footer,nav) :focus-visible{outline-color:var(--paper)}
+/* F15 + F26: 44px tap targets; Menu text at 4.5:1 on the green bar */
+:root .menu-btn{min-height:44px;background:rgba(0,0,0,.22)}
+@media(max-width:900px){:root .bar>.btn{min-height:44px}}
+/* F22: button labels larger, less spaced out */
+:root .btn{font-size:.9rem;letter-spacing:.1em}
+:root .btn.big{font-size:.95rem}
+/* F28: no single word left alone on a line */
+.hl-lede,.hi-copy p,.steps p{text-wrap:pretty}
+/* F6: fact strip under the hero buttons */
+.hl-facts{margin:18px 0 0;font-size:.95rem;color:var(--muted)}
+@media(max-width:860px){.hero-video .hl-facts{color:#e8e1d3}}
+/* F7: "Hi, I'm Brandie" row */
+.hi{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(40px,6vw,96px)}
+.hi .brandie{margin:0;max-width:360px}
+.hi-copy p{max-width:34em;font-size:1.1rem}
+@media(max-width:700px){.hi{grid-template-columns:1fr}.hi .brandie{max-width:260px}}
+/* F10 + F27: steps carry one line each and sit below the page headline in size */
+:root .steps h3{font-size:clamp(2rem,3.8vw,3.2rem)}
+@media(max-width:760px){:root .steps h3{font-size:1.9rem}}
+:root .steps li p{margin:0;font-size:1.05rem;max-width:24em}
+/* F13: on phones the three work photos swipe sideways instead of stacking */
+@media(max-width:700px){
+  :root .band:has(figure:nth-child(3)){display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:72%;
+    overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin}
+  :root .band:has(figure:nth-child(3)) figure{scroll-snap-align:start}
+}
+/* F18: tap-to-play clips */
+.loops figure{position:relative}
+.loop-play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;display:grid;place-items:center;border-radius:50%;
+  border:1px solid rgba(244,239,228,.7);background:rgba(28,40,33,.6);color:var(--paper);cursor:pointer}
+.loop-play.is-on{opacity:0}
+.loop-play.is-on:focus-visible,.loops figure:hover .loop-play.is-on{opacity:1}
+.loop-play:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+/* F19, F20 */
+:root .vid-toggle{margin-left:0}
+:root .ba-row.solo .ba{margin-inline:0}
+/* F16: Book is the footer pill; Old website stays as a quieter link */
+:root footer .ft-book{background:var(--paper);border-color:var(--paper);color:var(--green-dk)}
+:root footer .old-site{border:0;padding-inline:4px;font-weight:400;text-decoration:underline;text-underline-offset:3px}
+.ft-where,.ft-hours{margin:6px 0}
+/* F23: Cormorant is no longer loaded; its few remaining uses switch to Playfair */
+:root :is(.brand-by,.sig,.tour-card strong,.faq summary,.hero-photo figcaption,.other-side .through,.other-side .sub,.hero3d .tagline){font-family:"Playfair Display",Georgia,serif}
