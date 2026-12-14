@@ -203,7 +203,7 @@
 :root .phero .pic{max-width:440px;justify-self:end;width:100%}
 :root .phero .pic img{width:100%;max-height:calc(100svh - 180px);object-fit:cover}
 @media(max-width:860px){:root .phero .pic{justify-self:stretch;max-width:none}:root .phero .pic img{max-height:60svh}}
-.hero-video .hl-media{max-height:min(640px,calc(100svh - 150px))}
+
 :root .loops{padding-bottom:clamp(24px,4vw,56px)}
 :root .ba-split{padding-top:clamp(24px,4vw,56px)}
-.hero-video .hl-media{max-height:min(640px,calc(100svh - 200px))}
+@media(min-width:861px){.hero-video .hl-media{max-height:min(640px,calc(100svh - 200px))}}

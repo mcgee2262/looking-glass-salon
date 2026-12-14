@@ -60,11 +60,10 @@
     var consult = flat.filter(function (i) { return /^Consultation$/i.test(i.n); })[0];
     var cut = flat.filter(function (i) { return /Women's Haircut/i.test(i.n); })[0];
     var bits = [];
-    if (consult && num(consult.p) === 0) bits.push("Free " + (consult.d ? consult.d + "-min " : "") + "consult");
-    if (cut && cut.p) bits.push("Cuts from $" + num(cut.p));
+    if (consult && num(consult.p) === 0) bits.push("Free consult");
+    if (cut && cut.p) bits.push("Cuts $" + num(cut.p) + "+");
     var color = flat.filter(function (i) { return /^Color Retouch & Style$/i.test(i.n); })[0];
-    if (color && num(color.p) > 0) bits.push("Color from $" + num(color.p));
-    bits.push("Blue Salon Suites, " + S.location.city.replace(/,.*/, ""));
+    if (color && num(color.p) > 0) bits.push("Color $" + num(color.p) + "+");
     fx.textContent = bits.join(" \u00b7 ");
   }
 
