@@ -1,5 +1,5 @@
-// Booking request: the client picks a service, extras, a preferred time and their details, sees a thank-you,
-// then is sent to GlossGenius (SALON.glossGeniusBookUrl) to make the real appointment. Nothing is stored here yet;
+// Booking request: the client picks a service, extras, a preferred time and their details, then can text the
+// request to Brandie (sms: link) or go to GlossGenius (SALON.glossGeniusBookUrl) to make the real appointment. Nothing is stored here yet;
 // submitLead() is the one place to hand the lead to the looking-glass-crm app once it exists.
 (function () {
   var panel = document.getElementById("bk-panel");
@@ -149,7 +149,7 @@
       '<p class="bk-field"><label for="bk-notes">Anything we should know? <span class="bk-muted">(optional)</span></label><textarea id="bk-notes" name="notes" rows="3">' + esc(w.notes || "") + '</textarea></p>' +
       '<p class="bk-field bk-err" role="alert"></p>' +
       '<p class="bk-next"><button type="submit" class="btn big">Request appointment</button></p>' +
-      '<p class="bk-muted bk-small">' + esc(window.SALON.policies.cancellation) + ' Next you will finish booking on GlossGenius.</p></form>';
+      '<p class="bk-muted bk-small">' + esc(window.SALON.policies.cancellation) + ' Next you can text this request to Brandie or book on GlossGenius.</p></form>';
     panel.querySelector("#bk-form").addEventListener("submit", function (e) {
       e.preventDefault();
       var fm = e.target, bad = Array.prototype.filter.call(fm.querySelectorAll("[required]"), function (i) { return !i.checkValidity(); });
@@ -166,6 +166,14 @@
   var timer = 0;
   function stopTimer() { if (timer) { clearInterval(timer); timer = 0; } }
 
+  // Text the request to Brandie from the guest's own phone (sms: link, no server). Booking itself stays on GlossGenius.
+  function smsLink() {
+    var w = st.who, x = st.extras.map(function (e) { return e.name; });
+    var body = "Hi Brandie! I'd like to book " + st.svc.name + (x.length ? " with " + x.join(", ") : "") +
+      ", ideally " + fmtDate(st.date) + " around " + st.time + ". " + w.name + ", " + w.phone + (w.notes ? ". " + w.notes : "");
+    return "sms:" + window.SALON.phone.tel + "?&body=" + encodeURIComponent(body);
+  }
+
   function stepDone() {
     var url = window.SALON.glossGeniusBookUrl, first = st.who && st.who.name ? st.who.name.split(" ")[0] : "";
     submitLead({ name: st.who.name, phone: st.who.phone, email: st.who.email, notes: st.who.notes,
@@ -173,8 +181,10 @@
     panel.innerHTML = '<div class="bk-done"><h2>Almost done' + (first ? ', ' + esc(first) : '') + '</h2>' +
       '<p>You picked <strong>' + esc(st.svc.name) + '</strong>' + (st.extras.length ? ' with ' + st.extras.map(function (x) { return esc(x.name); }).join(", ") : '') +
       ', ideally ' + fmtDate(st.date) + ' around ' + st.time + '.</p>' +
-      '<p><strong>You are not booked yet.</strong> Book this time on Brandie\'s GlossGenius calendar to lock it in. Choose the same service there.</p>' +
-      '<p class="bk-next"><a class="btn big" href="' + esc(url) + '">Finish booking on GlossGenius</a></p></div>';
+      '<p><strong>You are not booked yet.</strong> Text this request to Brandie, or book the time yourself on her GlossGenius calendar.</p>' +
+      '<p class="bk-next bk-done-btns"><a class="btn big" href="' + esc(smsLink()) + '">Text Brandie this request</a>' +
+      '<a class="btn alt2" href="' + esc(url) + '">Book on GlossGenius</a></p>' +
+      '<p class="bk-muted bk-small">Texting opens your messages app with the request typed in. Her number is <span style="white-space:nowrap">' + esc(window.SALON.phone.display) + '</span>.</p></div>';
   }
 
   panel.addEventListener("click", function (e) {
